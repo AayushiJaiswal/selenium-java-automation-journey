@@ -2,58 +2,78 @@
 # Day 02 — Selenium Locators
 
 ## 1. What are Locators?
-Locators are used by Selenium to identify web elements on a webpage such as input fields, buttons, links, headings and more.
 
-## 2. Locator Types
+Locators are used by Selenium WebDriver to identify web elements on a webpage, such as input fields, buttons, links, headings, checkboxes and more.
 
-### ID
-Finds an element using its id attribute.
+## 2. Types of Selenium Locators
+
+### 2.1 ID
+
+Finds an element using its HTML id attribute.
+
+Example:
 
 ```java
 driver.findElement(By.id("username"));
 ```
 
-### Name
+### 2.2 Name
+
 Finds an element using its name attribute.
+
+Example:
 
 ```java
 driver.findElement(By.name("username"));
 ```
 
-### Class Name
-Finds an element using its class attribute. Use a single class name.
+### 2.3 Class Name
+
+Finds an element using its class attribute. By.className() accepts one class name at a time.
+
+Example:
 
 ```java
 driver.findElement(By.className("radius"));
 ```
 
-### Link Text
+### 2.4 Link Text
+
 Finds a link using its complete visible text.
+
+Example:
 
 ```java
 driver.findElement(By.linkText("Form Authentication"));
 ```
 
-### Partial Link Text
-Finds a link using part of its visible text.
+### 2.5 Partial Link Text
+
+Finds a link using a part of its visible text.
+
+Example:
 
 ```java
 driver.findElement(By.partialLinkText("Form"));
 ```
 
-### Tag Name
-Finds elements by HTML tag.
+### 2.6 Tag Name
+
+Finds an element using its HTML tag name.
+
+Example:
 
 ```java
 driver.findElement(By.tagName("h2"));
 ```
 
-### CSS Selector
-CSS selectors are used to identify elements through CSS-style patterns.
+### 2.7 CSS Selector
 
-Examples:
+CSS Selector identifies elements using CSS-style patterns.
 
-```java
+Common CSS Selector examples:
+
+```css
 #username
 .radius
 h2
@@ -65,46 +85,47 @@ input[type='password'][name='password']
 #login button
 ```
 
-Java:
+Java example:
 
 ```java
 driver.findElement(By.cssSelector("input#username"));
 ```
 
-### XPath
-XPath can identify elements through HTML attributes, text and relationships.
+### 2.8 XPath
 
-Attribute:
+XPath is used to locate elements using HTML attributes, text and relationships.
+
+**XPath using an attribute:**
 
 ```xpath
 //input[@id='username']
 ```
 
-Multiple conditions:
+**XPath using multiple conditions:**
 
 ```xpath
 //input[@id='username' and @name='username']
 ```
 
-Text:
+**XPath using text:**
 
 ```xpath
 //button[text()='Login']
 ```
 
-Contains:
+**XPath using contains():**
 
 ```xpath
 //button[contains(@class,'radius')]
 ```
 
-Partial text:
+**XPath using partial text:**
 
 ```xpath
 //a[contains(text(),'Form')]
 ```
 
-Starts with:
+**XPath using starts-with():**
 
 ```xpath
 //input[starts-with(@id,'user_login')]
@@ -112,25 +133,27 @@ Starts with:
 
 ## 3. XPath Relationships
 
-Direct child:
+XPath can also locate elements based on their relationship with other HTML elements.
+
+### 3.1 Direct Child
 
 ```xpath
 //div[@id='login']/form/input
 ```
 
-Parent:
+### 3.2 Parent
 
 ```xpath
 //input[@id='username']/..
 ```
 
-Following sibling:
+### 3.3 Following Sibling
 
 ```xpath
 //input[@id='username']/following-sibling::input
 ```
 
-Preceding sibling:
+### 3.4 Preceding Sibling
 
 ```xpath
 //button/preceding-sibling::input
@@ -138,61 +161,115 @@ Preceding sibling:
 
 ### Difference between / and //
 
-- `/` = direct child relationship
-- `//` = descendant at any depth
+- `/` represents a direct child relationship.
+- `//` represents a descendant at any depth.
 
-## 4. Common Selenium Exception
+## 4. Absolute XPath vs Relative XPath
+
+### Absolute XPath
+
+- Starts from the root of the HTML document.
+- Follows the complete hierarchy of elements.
+- Can break easily when the page structure changes.
+
+### Relative XPath
+
+- Starts from a selected element.
+- Uses attributes, text or relationships.
+- Usually more flexible and maintainable.
+
+Example:
+
+```xpath
+//input[@id='username']
+```
+
+Relative XPath is generally preferred in Selenium automation.
+
+## 5. Common Selenium Exception
 
 ### NoSuchElementException
 
-Occurs when Selenium cannot locate the requested element.
+This exception occurs when Selenium cannot locate the requested web element.
 
 Possible reasons:
 
-- Incorrect locator
-- Wrong HTML tag
-- Element not loaded yet
-- Element inside an iframe
-- Element does not exist on the page
+1. Incorrect locator.
+2. Wrong HTML tag.
+3. Element has not loaded yet.
+4. Element is inside an iframe.
+5. Element does not exist on the current page.
 
-Debugging approach:
+**Debugging approach:**
 
-1. Inspect the element in browser DevTools.
-2. Verify its tag and attributes.
-3. Verify the locator.
-4. Check whether the element is loaded.
-5. Check if the element is inside an iframe.
+1. Inspect the element using browser DevTools.
+2. Verify its HTML tag and attributes.
+3. Check whether the locator is correct.
+4. Verify whether the element has loaded.
+5. Check whether the element is inside an iframe.
 
-## 5. Practical Website
+## 6. Practical Implementation
 
-Website: https://the-internet.herokuapp.com/
+**Practice website:**
 
-Practice page: Form Authentication
+https://the-internet.herokuapp.com/
 
-Username: tomsmith
+**Practice page:** Form Authentication
 
-Password: SuperSecretPassword!
+**Test credentials:**
 
-## 6. What I Learned
+- Username: tomsmith
+- Password: SuperSecretPassword!
 
-- How to identify web elements.
-- How to use different Selenium locator strategies.
-- How to use CSS selectors.
-- How to write basic XPath expressions.
-- How to locate elements using text.
-- How to use XPath relationships.
-- How to debug NoSuchElementException.
-- Why relative XPath is generally preferred over brittle absolute XPath.
+**Tasks performed:**
 
-## 7. Interview Questions
+1. Opened the practice website.
+2. Located the Form Authentication link.
+3. Entered username and password.
+4. Located and clicked the Login button.
+5. Practised different locator strategies.
+6. Retrieved the page heading using getText().
+
+## 7. What I Learned
+
+- How Selenium locators identify web elements.
+- How to use ID, Name and Class Name.
+- How to locate links using Link Text and Partial Link Text.
+- How to use Tag Name.
+- How to write CSS Selectors.
+- How to create relative XPath expressions.
+- How to use XPath contains() and starts-with().
+- How to locate elements using XPath relationships.
+- How to understand and debug NoSuchElementException.
+- Why relative XPath is generally preferred over absolute XPath.
+
+## 8. Interview Questions
 
 1. What is a locator in Selenium?
 2. How many locator strategies does Selenium WebDriver support?
 3. What is the difference between ID and Name?
 4. What is the difference between CSS Selector and XPath?
 5. What is the difference between absolute XPath and relative XPath?
-6. What is the difference between / and // in XPath?
+6. What is the difference between `/` and `//` in XPath?
 7. What is XPath contains()?
 8. What is XPath starts-with()?
 9. What is NoSuchElementException?
-10. Why is By.className() unable to accept multiple space-separated class names?
+10. Why does By.className() not accept multiple space-separated class names?
+
+## 9. Day 02 Summary
+
+**Topic:** Selenium Locators
+
+**Language:** Java
+
+**Tool:** IntelliJ IDEA
+
+**Build Tool:** Maven
+
+**Automation Tool:** Selenium WebDriver
+
+**Practice Website:** The Internet Herokuapp
+
+**GitHub Repository:**
+
+https://github.com/AayushiJaiswal/selenium-java-automation-journey
